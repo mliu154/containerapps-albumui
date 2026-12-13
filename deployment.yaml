@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: containerapp
+  name: containerapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: containerapp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: containerapp
+    spec:
+      containers:
+      - image: mengliu1995/containerapp:latest
+        name: containerapp
+        resources: {}
+status: {}
