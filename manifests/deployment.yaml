@@ -2,23 +2,48 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: containerapps-albumui
+  namespace: default
   labels:
     app: containerapps-albumui
     kubernetes.azure.com/generator: draft
-  namespace: default
+    app.kubernetes.io/name: containerapps-albumui
+    app.kubernetes.io/part-of: containerapps-albumui
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: containerapps-albumui
+
   template:
     metadata:
       labels:
         app: containerapps-albumui
+        app.kubernetes.io/name: containerapps-albumui
+        app.kubernetes.io/part-of: containerapps-albumui
+
     spec:
       containers:
         - name: containerapps-albumui
           image: containerapps-albumui
           imagePullPolicy: IfNotPresent
+
           ports:
             - containerPort: 80
+              protocol: TCP
+
+          # Resource requests and limits
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          # Container security restrictions
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+
